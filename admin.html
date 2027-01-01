@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIA Store Ops — Gestion des Commandes COD</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <style>
+    :root {
+      --bg: #FAF0E7;
+      --card: #FFFDFB;
+      --border: #E2D1C0;
+      --taupe: #B79C81;
+      --espresso: #382518;
+      --muted: #6B5343;
+      --green: #1F6E43;
+      --blue: #1D4ED8;
+      --amber: #B45309;
+      --red: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+      padding-bottom: 48px;
+    }
+    .topbar {
+      background: var(--espresso);
+      color: var(--bg);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar strong { font-family: Georgia, serif; letter-spacing: 0.05em; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      background: var(--espresso);
+      color: var(--bg);
+      border: 1.5px solid var(--espresso);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-light {
+      background: var(--card);
+      color: var(--espresso);
+      border-color: var(--border);
+    }
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .wrap { max-width: 1140px; margin: 20px auto; padding: 0 16px; }
+    .login-card {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .login-card input {
+      width: 100%;
+      height: 46px;
+      padding: 0 12px;
+      font-size: 1rem;
+      border: 2px solid var(--taupe);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi span { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi strong { display: block; font-size: 1.55rem; margin-top: 4px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--espresso);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--espresso);
+      color: var(--bg);
+      border-color: var(--espresso);
+    }
+    .search-input {
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid var(--taupe);
+      border-radius: 10px;
+      background: #fff;
+      min-width: 240px;
+      font-size: 0.92rem;
+    }
+    .orders-list { display: flex; flex-direction: column; gap: 12px; }
+    .order-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px) {
+      .order-card {
+        grid-template-columns: 1.1fr 1.2fr 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .st-new { background: #FEF3C7; color: var(--amber); }
+    .st-confirmed { background: #DBEAFE; color: var(--blue); }
+    .st-shipped { background: #EDE9FE; color: #5B21B6; }
+    .st-delivered { background: #DCFCE7; color: var(--green); }
+    .st-cancelled { background: #FEE2E2; color: var(--red); }
+    .shoe-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .meta-line { font-size: 0.9rem; margin: 4px 0; }
+    .ops-controls select,
+    .ops-controls input {
+      width: 100%;
+      height: 38px;
+      border: 1.5px solid var(--taupe);
+      border-radius: 8px;
+      padding: 0 9px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    [hidden] { display: none !important; }
+    .empty-state {
+      background: var(--card);
+      border: 1.5px dashed var(--taupe);
+      border-radius: 14px;
+      padding: 36px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <strong>NIA STORE OPS</strong> — Back-Office Commandes Maroc
+      <span id="storage-badge" style="font-size:0.78rem; opacity:0.8; margin-left:8px;"></span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-light">← Voir la boutique</a>
+      <button type="button" id="export-csv-btn" class="btn btn-green" hidden>📥 Exporter CSV Transporteur</button>
+      <button type="button" id="refresh-btn" class="btn btn-light" hidden>↻ Actualiser</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="login-view" class="login-card">
+      <h1 style="margin:0 0 6px; font-size:1.35rem;">Accès Gérant NIA Store</h1>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">Entrez votre clé d'administration (<code>ADMIN_KEY</code>).</p>
+      <form id="login-form">
+        <label for="admin-key-input" style="display:block; margin-top:12px; font-size:0.85rem; font-weight:700;">Clé d'administration</label>
+        <input type="password" id="admin-key-input" placeholder="Entrez votre clé secrète" required>
+        <button type="submit" class="btn" style="width:100%; justify-content:center; height:44px;">Ouvrir le tableau de bord</button>
+      </form>
+      <p id="login-error" style="color:var(--red); font-weight:700; font-size:0.88rem;" hidden></p>
+    </div>
+
+    <div id="dashboard-view" hidden>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="toolbar">
+        <div class="filters" id="status-filters">
+          <button type="button" class="filter-pill active" data-status="all">Toutes</button>
+          <button type="button" class="filter-pill" data-status="new">Nouvelles (À appeler)</button>
+          <button type="button" class="filter-pill" data-status="confirmed">Confirmées</button>
+          <button type="button" class="filter-pill" data-status="shipped">Expédiées</button>
+          <button type="button" class="filter-pill" data-status="delivered">Livrées</button>
+          <button type="button" class="filter-pill" data-status="cancelled">Annulées / Retour</button>
+        </div>
+        <input type="search" id="search-input" class="search-input" placeholder="Rechercher nom, tél, ville, réf...">
+      </div>
+
+      <div id="orders-list" class="orders-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const STATUS_LABELS = {
+      new: "Nouvelle",
+      confirmed: "Confirmée",
+      shipped: "Expédiée",
+      delivered: "Livrée",
+      cancelled: "Annulée"
+    };
+
+    let adminKey = sessionStorage.getItem("nia_admin_key") || "";
+    let allOrders = [];
+    let currentFilter = "all";
+
+    const loginView = document.getElementById("login-view");
+    const dashView = document.getElementById("dashboard-view");
+    const loginErr = document.getElementById("login-error");
+    const exportBtn = document.getElementById("export-csv-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const storageBadge = document.getElementById("storage-badge");
+
+    function toWaPhone(phone) {
+      const d = String(phone || "").replace(/\D/g, "");
+      if (d.startsWith("0") && d.length === 10) return "212" + d.slice(1);
+      return d;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchOrders() {
+      const res = await fetch("/api/orders", {
+        headers: { Authorization: `Bearer ${adminKey}` }
+      });
+      if (!res.ok) throw new Error("Clé admin incorrecte");
+      const data = await res.json();
+      allOrders = data.orders || [];
+      storageBadge.textContent = `(${data.storageMode})`;
+      loginView.hidden = true;
+      dashView.hidden = false;
+      exportBtn.hidden = false;
+      refreshBtn.hidden = false;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const counts = { new: 0, active: 0, delivered: 0, deliveredDh: 0, totalDh: 0 };
+      allOrders.forEach((o) => {
+        if (o.status !== "cancelled") counts.totalDh += Number(o.total || 0);
+        if (o.status === "new") counts.new++;
+        if (o.status === "confirmed" || o.status === "shipped") counts.active++;
+        if (o.status === "delivered") {
+          counts.delivered++;
+          counts.deliveredDh += Number(o.total || 0);
+        }
+      });
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><span>À confirmer (Nouvelles)</span><strong>${counts.new}</strong></div>
+        <div class="kpi"><span>Confirmées / En livraison</span><strong>${counts.active}</strong></div>
+        <div class="kpi"><span>Livrées (Encaissé)</span><strong>${counts.delivered} (${counts.deliveredDh} DH)</strong></div>
+        <div class="kpi"><span>Total Commandes actives</span><strong>${allOrders.length} (${counts.totalDh} DH)</strong></div>
+      `;
+
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = allOrders.filter((o) => {
+        if (currentFilter !== "all" && o.status !== currentFilter) return false;
+        if (!q) return true;
+        const hay = [
+          o.ref,
+          o.customer?.name,
+          o.customer?.phone,
+          o.customer?.city,
+          o.customer?.address,
+          ...(o.picks || []).map((p) => `${p.name} ${p.size}`)
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById("orders-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">Aucune commande dans cette vue.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((o) => {
+          const dateStr = new Date(o.createdAt).toLocaleString("fr-FR", {
+            day: "2-digit",
+            month: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          const picksSummary = (o.picks || [])
+            .map((p, i) => `Paire ${i + 1}: ${p.name} (Pointure ${p.size})`)
+            .join(", ");
+          const confirmMsg = `Bonjour ${o.customer?.name}, c'est NIA Store (nia-store.ma). Nous confirmons votre commande ${o.ref} (${picksSummary}) au prix de ${o.total} DH avec livraison gratuite vers ${o.customer?.city} (${o.customer?.address}). Confirmez-vous l'envoi ?`;
+          const waConfirmUrl = `https://wa.me/${toWaPhone(o.customer?.phone)}?text=${encodeURIComponent(confirmMsg)}`;
+
+          return `
+            <div class="order-card">
+              <div>
+                <span class="badge st-${escapeHtml(o.status)}">${escapeHtml(STATUS_LABELS[o.status] || o.status)}</span>
+                <div style="font-weight:900; font-size:1.1rem; margin-top:6px;">${escapeHtml(o.ref)}</div>
+                <div class="meta-line" style="color:var(--muted);">${escapeHtml(dateStr)}</div>
+                <div style="font-weight:900; font-size:1.15rem; margin-top:6px;">${escapeHtml(o.total)} DH <small style="font-weight:600;">(${o.bundle === 2 ? "2 Paires" : "1 Paire"})</small></div>
+              </div>
+
+              <div>
+                <div class="meta-line"><strong>👤 ${escapeHtml(o.customer?.name)}</strong></div>
+                <div class="meta-line">📞 <a href="tel:${escapeHtml(o.customer?.phone)}" style="color:var(--espresso); font-weight:800;">${escapeHtml(o.customer?.phone)}</a></div>
+                <div class="meta-line">🏙️ <strong>Ville :</strong> ${escapeHtml(o.customer?.city)}</div>
+                <div class="meta-line">📍 <strong>Adresse :</strong> ${escapeHtml(o.customer?.address)}</div>
+                <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <a href="tel:${escapeHtml(o.customer?.phone)}" class="btn btn-light" style="padding:5px 10px; font-size:0.8rem;">📞 Appeler</a>
+                  <a href="${waConfirmUrl}" target="_blank" rel="noopener" class="btn btn-green" style="padding:5px 10px; font-size:0.8rem;">💬 Confirmer WhatsApp</a>
+                </div>
+              </div>
+
+              <div>
+                ${(o.picks || [])
+                  .map(
+                    (p, idx) =>
+                      `<div class="shoe-item">👟 Paire ${idx + 1} : ${escapeHtml(p.name)} — <u>Taille ${escapeHtml(p.size)}</u></div>`
+                  )
+                  .join("")}
+              </div>
+
+              <div class="ops-controls">
+                <select data-status-ref="${escapeHtml(o.ref)}" aria-label="Statut commande">
+                  ${Object.entries(STATUS_LABELS)
+                    .map(
+                      ([val, label]) =>
+                        `<option value="${val}" ${o.status === val ? "selected" : ""}>Statut : ${label}</option>`
+                    )
+                    .join("")}
+                </select>
+                <input type="text" data-note-ref="${escapeHtml(o.ref)}" value="${escapeHtml(o.note || "")}" placeholder="Note suivi / code transporteur...">
+                <button type="button" class="btn" data-save-ref="${escapeHtml(o.ref)}" style="width:100%; justify-content:center;">Enregistrer</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-save-ref]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ref = btn.getAttribute("data-save-ref");
+          const status = listEl.querySelector(`[data-status-ref="${ref}"]`).value;
+          const note = listEl.querySelector(`[data-note-ref="${ref}"]`).value;
+          btn.textContent = "Sauvegarde...";
+          const res = await fetch("/api/orders", {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${adminKey}`
+            },
+            body: JSON.stringify({ ref, status, note })
+          });
+          if (res.ok) {
+            await fetchOrders();
+          } else {
+            btn.textContent = "Erreur";
+          }
+        });
+      });
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErr.hidden = true;
+      adminKey = document.getElementById("admin-key-input").value.trim();
+      try {
+        await fetchOrders();
+        sessionStorage.setItem("nia_admin_key", adminKey);
+      } catch (err) {
+        loginErr.textContent = "Clé d'administration invalide.";
+        loginErr.hidden = false;
+      }
+    });
+
+    document.querySelectorAll("#status-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#status-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.getAttribute("data-status");
+        renderDashboard();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", renderDashboard);
+    refreshBtn.addEventListener("click", fetchOrders);
+    exportBtn.addEventListener("click", async () => {
+      const res = await fetch("/api/orders?format=csv", {
+        headers: { Authorization: `Bearer ${adminKey}` }
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `commandes-nia-store-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    if (adminKey) {
+      fetchOrders().catch(() => sessionStorage.removeItem("nia_admin_key"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIA Store Maroc (nia-store.ma) — 1 Paire 190 DH | 2 Paires 319 DH</title>
+  <meta name="description" content="NIA Store Maroc : 1 paire au choix à 190 DH ou 2 paires au choix à 319 DH seulement. Livraison 100% gratuite partout au Maroc et paiement après vérification du colis.">
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <!-- Barre d'annonce (défilante sur mobile, centrée sur ordinateur) -->
+  <div class="top-banner" role="region" aria-label="Avantages NIA Store">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>✓ Livraison 100% Gratuite</span>
+        <span class="banner-dot" aria-hidden="true">•</span>
+        <span>✓ Ouverture du colis autorisée avant paiement</span>
+        <span class="banner-dot" aria-hidden="true">•</span>
+        <span>✓ Échange de pointure facile</span>
+        <span class="banner-dot mobile-only-dot" aria-hidden="true">•</span>
+      </div>
+      <div class="marquee-group marquee-clone" aria-hidden="true">
+        <span>✓ Livraison 100% Gratuite</span>
+        <span class="banner-dot">•</span>
+        <span>✓ Ouverture du colis autorisée avant paiement</span>
+        <span class="banner-dot">•</span>
+        <span>✓ Échange de pointure facile</span>
+        <span class="banner-dot mobile-only-dot">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête compact sur une seule ligne -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <img src="images/logo.jpg" alt="NIA Store Logo" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-domain">nia-store.ma</span>
+        <p class="brand-tagline">Paiement à la livraison partout au Maroc</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO COMPACT : Focus sur l'offre Bundle (1 = 190 DH / 2 = 319 DH) tout en laissant voir les produits dès le 1er écran -->
+    <section class="hero-card" aria-labelledby="hero-title">
+      <h1 id="hero-title">1. Choisissez votre offre :</h1>
+
+      <div class="offer-grid" role="radiogroup" aria-label="Choisissez entre 2 paires à 319 DH ou 1 paire à 190 DH">
+        <!-- Offre 2 paires (sélectionnée par défaut) -->
+        <button type="button" class="offer-option active" id="offer-2" data-bundle="2" role="radio" aria-checked="true">
+          <span class="popular-ribbon">ÉCONOMISEZ 61 DH • <span lang="ar" dir="rtl">وفري 61 درهم</span></span>
+          <div class="offer-top">
+            <span class="radio-circle" aria-hidden="true"></span>
+            <div class="offer-titles">
+              <span class="offer-title">2 Paires au choix</span>
+              <span class="offer-title-ar" lang="ar" dir="rtl">2 أحذية من اختيارك</span>
+            </div>
+          </div>
+          <div class="offer-price-line">
+            <span class="old-price">380 DH</span>
+            <span class="current-price">319 <small>DH</small></span>
+          </div>
+          <span class="offer-desc">2 modèles & pointures au choix</span>
+        </button>
+
+        <!-- Offre 1 paire -->
+        <button type="button" class="offer-option" id="offer-1" data-bundle="1" role="radio" aria-checked="false">
+          <div class="offer-top">
+            <span class="radio-circle" aria-hidden="true"></span>
+            <div class="offer-titles">
+              <span class="offer-title">1 Seule Paire</span>
+              <span class="offer-title-ar" lang="ar" dir="rtl">حذاء واحد فقط</span>
+            </div>
+          </div>
+          <div class="offer-price-line">
+            <span class="current-price">190 <small>DH</small></span>
+          </div>
+          <span class="offer-desc">1 modèle au choix</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 : Emplacements compacts + Grille des chaussures visible dès le 1er écran -->
+    <section id="selection-section" class="selection-section" aria-label="Choix des paires et pointures">
+      <!-- Boîtes visuelles montrant Paire 1 et Paire 2 en direct -->
+      <div class="slots-bar" id="slots-bar" aria-live="polite">
+        <!-- Rempli dynamiquement par app.js -->
+      </div>
+
+      <!-- Message d'accompagnement très clair -->
+      <div class="helper-banner" id="helper-banner" aria-live="polite">
+        👉 <strong>2. Touchez votre 1ère paire ci-dessous :</strong>
+      </div>
+
+      <!-- Catalogue visuel gros format -->
+      <div class="products-grid" id="products-grid">
+        <!-- Cartes produits générées par app.js -->
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 : Récapitulatif + Formulaire ultra-simple -->
+    <section id="checkout-section" class="checkout-section" aria-labelledby="step3-title">
+      <div class="step-label">ÉTAPE 3 SUR 3 — VOS INFORMATIONS DE LIVRAISON :</div>
+      <h2 id="step3-title">Où devons-nous livrer votre colis ?</h2>
+
+      <!-- Récapitulatif visuel des chaussures choisies -->
+      <div class="order-summary-box" id="order-summary-box">
+        <!-- Rempli dynamiquement par app.js -->
+      </div>
+
+      <!-- Bouton 1-clic pour passer de 1 paire à 2 paires si l'offre 1 paire est active -->
+      <div id="upsell-box" class="upsell-box" hidden>
+        <p>💡 <strong>Bon plan :</strong> Ajoutez une 2ème paire au choix pour seulement <strong>+129 DH</strong> (2 paires à 319 DH au lieu de 380 DH) !</p>
+        <button type="button" id="upsell-btn" class="secondary-btn">Passer à l'offre 2 Paires (319 DH)</button>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="order-form" class="checkout-form" novalidate>
+          <div id="form-alert" class="form-alert" role="alert" hidden></div>
+
+          <div class="field-group">
+            <label for="customer-name">
+              <span>1. Votre Nom et Prénom</span>
+              <span class="label-ar" lang="ar" dir="rtl">الاسم الكامل</span>
+            </label>
+            <input
+              type="text"
+              id="customer-name"
+              name="name"
+              autocomplete="name"
+              placeholder="Exemple : Fatima Benali"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="customer-phone">
+              <span>2. Votre Numéro de Téléphone</span>
+              <span class="label-ar" lang="ar" dir="rtl">رقم الهاتف</span>
+            </label>
+            <input
+              type="tel"
+              id="customer-phone"
+              name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="Exemple : 06 12 34 56 78"
+              required
+            >
+            <small class="field-hint">Le livreur vous appellera sur ce numéro à son arrivée.</small>
+          </div>
+
+          <div class="field-group">
+            <label for="customer-city">
+              <span>3. Votre Ville</span>
+              <span class="label-ar" lang="ar" dir="rtl">المدينة</span>
+            </label>
+            <input
+              type="text"
+              id="customer-city"
+              name="city"
+              autocomplete="address-level2"
+              placeholder="Exemple : Casablanca, Rabat, Marrakech..."
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="customer-address">
+              <span>4. Votre Adresse</span>
+              <span class="label-ar" lang="ar" dir="rtl">العنوان</span>
+            </label>
+            <input
+              type="text"
+              id="customer-address"
+              name="address"
+              autocomplete="street-address"
+              placeholder="Exemple : Quartier Maârif, Rue 12, N° 4"
+              required
+            >
+          </div>
+
+          <button type="submit" class="submit-order-btn" id="submit-order-btn">
+            CONFIRMER MA COMMANDE — <span id="submit-price">319 DH</span>
+            <span class="submit-sub">Paiement en espèces à la livraison</span>
+          </button>
+        </form>
+
+        <!-- Texte d'accompagnement et de confiance en Arabe à côté du formulaire -->
+        <aside class="arabic-checkout-aside" id="arabic-checkout-aside" lang="ar" dir="rtl" aria-label="معلومات الطلب بالعربية">
+          <h3 class="ar-title">اطلبي الآن بكل سهولة وأمان 🤍</h3>
+          <p class="ar-intro">
+            مرحباً بكِ في <strong>متجر نيا (NIA Store)</strong>. لطلب حذائكِ المفضل، ما عليكِ سوى ملء الاستمارة بجانبه:
+          </p>
+          <ol class="ar-steps">
+            <li>اكتبي <strong>الاسم الكامل</strong> و<strong>رقم الهاتف</strong>.</li>
+            <li>اكتبي <strong>المدينة</strong> ثم <strong>العنوان</strong> بالتفصيل.</li>
+            <li>اضغطي على الزر الأخضر <strong>لتأكيد الطلب</strong>.</li>
+          </ol>
+          <div class="ar-guarantees">
+            <div>✓ <strong>التوصيل مجاني 100%</strong> لجميع مدن المغرب.</div>
+            <div>✓ <strong>افتحي الطلبية قبل الدفع:</strong> يحق لكِ فتح العلبة والتأكد من الحذاء والمقاس أمام الموزع قبل الأداء.</div>
+            <div>✓ <strong>تغيير المقاس مضمون:</strong> إذا لم يناسبكِ المقاس، يمكنكِ استبداله بكل سهولة.</div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Écran de confirmation affiché après validation -->
+      <div id="confirmation-card" class="confirmation-card" hidden aria-live="polite">
+        <div class="confirm-icon">✅</div>
+        <h3 id="confirm-heading">Merci ! Votre commande est enregistrée.</h3>
+        <p class="confirm-lead">
+          Cliquez sur le bouton vert ci-dessous si WhatsApp ne s'est pas ouvert automatiquement afin de nous transmettre votre récapitulatif immédiat :
+        </p>
+        <div id="confirm-recap" class="confirm-recap"></div>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener" class="whatsapp-confirm-btn">
+          📲 Envoyer sur WhatsApp • <span lang="ar" dir="rtl">أرسلي الطلب عبر واتساب</span>
+        </a>
+        <button type="button" id="new-order-btn" class="secondary-btn">
+          Modifier ou faire une autre commande
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>NIA STORE MAROC</strong> — nia-store.ma</p>
+      <p>Livraison 100% Gratuite partout au Maroc • Vérification du colis avant paiement • Échange de pointure disponible</p>
+    </div>
+  </footer>
+
+  <!-- Barre fixe en bas sur téléphone pour guider la cliente à chaque étape -->
+  <div class="sticky-bottom-bar" id="sticky-bottom-bar">
+    <div class="sticky-inner">
+      <div class="sticky-status" id="sticky-status">
+        <strong>0 sur 2 paires choisies</strong>
+        <span>Offre 2 Paires : 319 DH</span>
+      </div>
+      <a href="#selection-section" class="sticky-action-btn" id="sticky-action-btn">
+        Choisir la 1ère paire
+      </a>
+    </div>
+  </div>
+
+  <!-- Fenêtre très lisible de choix de pointure (gros boutons faciles à toucher) -->
+  <div class="modal-backdrop" id="size-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-shoe-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">✕ Fermer</button>
+      <div class="modal-slot-tag" id="modal-slot-tag">CHOIX DE LA PAIRE N°1</div>
+      <div class="modal-product-preview">
+        <img id="modal-shoe-img" src="" alt="">
+        <div>
+          <h3 id="modal-shoe-title">Modèle</h3>
+          <p class="modal-instruction">Touchez la pointure souhaitée :</p>
+        </div>
+      </div>
+      <div class="sizes-grid" id="modal-sizes-grid">
+        <!-- Gros boutons pointures 37..40 ou 37..43 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=5"></script>
+  <script src="testimonials.js?v=2"></script>
+</body>
+</html>
